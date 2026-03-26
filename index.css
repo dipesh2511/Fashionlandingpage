@@ -1,0 +1,211 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    font-family: Verdana, sans-serif;
+}
+
+/* MAIN GRID */
+#main {
+    height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr 2fr 4fr 1.5fr;
+    grid-template-columns: 50% 38% 10%;
+    column-gap: 1%;
+    padding: 2%;
+}
+
+#vediocontainer {
+    grid-row: 1 / -1;
+    grid-column: 2 / 3;
+    overflow: hidden;
+}
+
+#backgroundVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+
+/* SEARCH BAR (RIGHT SIDE) */
+#searchbar {
+    grid-row: 1 / 5;
+    grid-column: 3 / 4;
+}
+
+/* TEXT STYLES */
+h6 {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.1rem;
+    word-spacing: 0.1rem;
+}
+
+/* HERO SECTION */
+#herosection {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#herosection div {
+    width: 80%;
+}
+
+/* FIXED ALIGNMENT (important) */
+#herosection div:nth-child(odd) h1 {
+    text-align: left;
+}
+
+#herosection div:nth-child(even) h1 {
+    text-align: right;
+}
+
+#herosection h1 {
+    font-size: 5.5rem;
+    font-weight: 100;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+}
+
+/* PARAGRAPH */
+#paragraphsection h6 {
+    width: 70%;
+}
+
+/* COMMON PADDING */
+#searchmenu,
+#navsection,
+#herosection,
+#paragraphsection {
+    padding-left: 2%;
+}
+
+/* CIRCULAR BUTTON */
+#circularButton {
+    height: 10vh;
+    width: 10vh;
+    border: 1px solid black;
+    border-radius: 50%;
+    background-color: rgb(233, 146, 59);
+    position: absolute;
+    top: 50%;
+    left: 51%;
+    transform: translate(-50%, -50%);
+    color: #ededed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+@media (max-width: 1024px) {
+
+    #main {
+        grid-template-columns: 55% 35% 8%;
+        padding: 3%;
+    }
+
+    #herosection h1 {
+        font-size: 3.5rem;
+    }
+
+    h6 {
+        font-size: 0.8rem;
+    }
+
+    #herosection div {
+        width: 90%;
+    }
+
+    #circularButton {
+        height: 8vh;
+        width: 8vh;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #main {
+        /* 🔥 STACK EVERYTHING */
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* 🔥 VIDEO FULL WIDTH */
+    #vediocontainer {
+        width: 100%;
+        height: 50vh;
+        order: 2;
+    }
+
+    #searchmenu {
+        order: 1;
+    }
+
+    #navsection {
+        order: 3;
+        align-items: flex-start;
+    }
+
+    #herosection {
+        order: 4;
+    }
+
+    #paragraphsection {
+        order: 5;
+    }
+
+    #searchbar {
+        display: none; /* optional */
+    }
+
+    /* TEXT */
+    #herosection h1 {
+        font-size: 2.5rem;
+        text-align: left !important;
+    }
+
+    #herosection div {
+        width: 100%;
+    }
+
+    h6 {
+        font-size: 0.75rem;
+    }
+
+    #paragraphsection h6 {
+        width: 100%;
+    }
+
+    /* BUTTON */
+    #circularButton {
+        height: 7vh;
+        width: 7vh;
+        left: 50%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #herosection h1 {
+        font-size: 2rem;
+    }
+
+    h6 {
+        font-size: 0.7rem;
+    }
+
+    #vediocontainer {
+        height: 40vh;
+    }
+}
